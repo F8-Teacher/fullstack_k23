@@ -1,20 +1,7 @@
 const progressBarEl = document.querySelector('.progress-bar');
 const progressEl = progressBarEl.querySelector('.progress');
 const dotEl = progressBarEl.querySelector('span');
-const progressBarWidth = progressBarEl.clientWidth;
-progressBarEl.addEventListener('mousedown', (e) => {
-    const offsetX = e.clientX - progressBarEl.offsetLeft;
-    const percent = offsetX * 100 / progressBarWidth;
-    progressEl.style.width = `${percent}%`;
-});
-
-dotEl.addEventListener('mousedown', () => {
-    document.addEventListener('mousemove', handleDrag);
-});
-
-document.addEventListener('mouseup', () => {
-    document.removeEventListener('mousemove', handleDrag);
-})
+let progressBarWidth = progressBarEl.clientWidth;
 
 const handleDrag = (e) => {
     const offsetX = e.clientX - progressBarEl.offsetLeft;
@@ -27,6 +14,22 @@ const handleDrag = (e) => {
     }
     progressEl.style.width = `${percent}%`;
 }
+
+progressBarEl.addEventListener('mousedown', handleDrag);
+
+progressBarEl.addEventListener('mousedown', () => {
+    document.addEventListener('mousemove', handleDrag);
+});
+
+document.addEventListener('mouseup', () => {
+    document.removeEventListener('mousemove', handleDrag);
+});
+
+window.addEventListener('resize', () => {
+    progressBarWidth = progressBarEl.clientWidth
+})
+
+
 
 //Bấm chuột xuống -> Giữ -> Kéo -> Nhả chuột
 
