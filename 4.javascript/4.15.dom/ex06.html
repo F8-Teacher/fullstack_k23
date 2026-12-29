@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      .progress-bar {
+        width: 70%;
+        height: 10px;
+        background: rgb(183, 183, 183);
+        margin: 30px auto;
+        position: relative;
+      }
+      .progress-bar .progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        background: red;
+      }
+      .progress-bar .progress span {
+        position: absolute;
+        right: -3px;
+        top: -2px;
+        display: block;
+        width: 14px;
+        height: 14px;
+        background: blueviolet;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-bar">
+      <div class="progress">
+        <span></span>
+      </div>
+    </div>
+    <script src="js/ex06.js"></script>
+  </body>
+</html>
